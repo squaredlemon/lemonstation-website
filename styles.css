@@ -187,6 +187,15 @@ h1, h2, h3, p { margin-top: 0; }
 .faq-list summary::after { color: #819353; content: "+"; font-size: 1.25rem; font-weight: 400; transition: transform .2s ease; }
 .faq-list details[open] summary::after { transform: rotate(45deg); }
 .faq-list details p { max-width: 620px; margin: 12px 25px 2px 0; color: #7c8678; font-size: .84rem; line-height: 1.7; }
+.feedback-section { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 9%; padding-top: 20px; padding-bottom: 110px; }
+.feedback-heading h2 { margin: 0; color: #3c573f; font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.2rem); letter-spacing: -.065em; line-height: 1.08; }
+.feedback-heading h2 span { color: #81924d; }
+.feedback-heading > p:last-child { max-width: 390px; margin: 16px 0 0; color: #7c8678; font-size: .9rem; line-height: 1.7; }
+.feedback-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.feedback-card { padding: 22px; border: 1px solid rgba(53,90,64,.1); border-radius: 18px; background: rgba(255,255,251,.76); box-shadow: 0 12px 30px rgba(58,70,43,.035); }
+.feedback-card h3 { margin: 17px 0 8px; color: #405943; font-family: var(--serif); font-size: 1.17rem; letter-spacing: -.04em; }
+.feedback-card p { min-height: 48px; margin: 0 0 18px; color: #7c8678; font-size: .82rem; line-height: 1.6; }
+.feedback-card .text-link { font-size: .8rem; }
 .site-footer { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 24px; align-items: center; padding: 24px max(32px, calc((100% - 1180px) / 2)); border-top: 1px solid var(--line); background: rgba(255,255,255,.35); }
 .footer-brand { font-size: 1rem; }
 .site-footer > p { margin: 0; color: #899184; font-size: .76rem; }
@@ -263,6 +272,9 @@ h1, h2, h3, p { margin-top: 0; }
     .download-notes { grid-template-columns: 1fr; gap: 15px; padding: 21px 3px 0; }
     .faq-section { grid-template-columns: 1fr; gap: 25px; padding-top: 66px; padding-bottom: 76px; }
     .faq-heading h2 { font-size: 2rem; }
+    .feedback-section { grid-template-columns: 1fr; gap: 25px; padding-top: 0; padding-bottom: 76px; }
+    .feedback-cards { grid-template-columns: 1fr; }
+    .feedback-card p { min-height: 0; }
     .site-footer { grid-template-columns: 1fr auto; gap: 13px; padding: 22px 19px; }
     .footer-links { grid-column: 1/-1; grid-row: 2; justify-content: flex-start; }
     .site-footer > small { text-align: right; }
