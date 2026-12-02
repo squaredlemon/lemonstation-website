@@ -28,5 +28,5 @@ cp "$app_root/assets/squaredlemon-profile.png" "$output_root/test/assets/squared
 cp "$app_root/src/css/styles.css" "$output_root/test/src/css/styles.css"
 cp "$app_root/src/js/"*.js "$output_root/test/src/js/"
 printf 'Prepared Lemon Station website in %s\n' "$output_root"
-printf '  showcase: https://lemonstation.com/\n'
-printf '  app:      https://lemonstation.com/test/\n'
+printf '  showcase: https://lemonstation.app/\n'
+printf '  app:      https://lemonstation.app/test/\n'

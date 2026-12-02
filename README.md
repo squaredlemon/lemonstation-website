@@ -11,7 +11,7 @@ Create a Pages project connected to this repository with:
 - **Build output directory:** `dist`
 - **Root directory:** `/`
 
-The app repository is public, so the build can fetch its `app` branch without credentials. Add `lemonstation.com` to this Pages project's **Custom domains** after the first successful deployment. This project needs to own both routes because the app is published under the same hostname at `/test/`.
+The app repository is public, so the build can fetch its `app` branch without credentials. Add `lemonstation.app` to this Pages project's **Custom domains** after the first successful deployment. This project needs to own both routes because the app is published under the same hostname at `/test/`.
 
 The website repo and app repo are separate. A push to the app repo alone does not trigger a Pages build here; after app changes land on the `app` branch, trigger a new deployment of this Pages project to pick them up.
 
