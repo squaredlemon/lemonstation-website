@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f8ef">
+    <meta name="description" content="LemonSync is a native macOS menu bar utility for RGB lighting, mouse DPI stages, polling rates, and saved desk profiles.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="LemonSync — Native RGB & peripheral control">
+    <meta property="og:description" content="Control gaming mice, DPI stages, polling rates, and desk lighting from a lightweight macOS menu bar app.">
+    <meta property="og:image" content="../assets/lemonsync-logo.png">
+    <link rel="canonical" href="https://lemonstation.app/LemonSync/">
+    <title>LemonSync — Native RGB &amp; peripheral control</title>
+    <link rel="icon" href="../assets/lemonsync-logo.png" type="image/png">
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../script.js" defer></script>
+</head>
+<body class="lemonsync-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="brand" href="../" aria-label="Squaredlemon home">
+            <img src="../assets/lemon-station-mark.svg" alt="" width="40" height="40">
+            <span>Lemon<span class="brand-light">Sync</span></span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation">
+            <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+            <a href="../#projects">← All Projects</a>
+            <a href="#features">Features</a>
+            <a href="#install">First-Time Launch</a>
+            <a class="nav-cta" href="https://github.com/squaredlemon/LemonSync/releases">Download .dmg <span aria-hidden="true">↓</span></a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero section-shell">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> macOS 15+ &amp; macOS 26 • Apple Silicon &amp; Intel</p>
+                <h1>LemonSync<span>Native RGB &amp; peripheral control in your menu bar.</span></h1>
+                <p class="hero-description">Control gaming mice, custom DPI stages, polling rates, and desk lighting with a lightweight Liquid Glass interface—zero bloated background software.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="https://github.com/squaredlemon/LemonSync/releases">Download LemonSync-macOS.dmg <span aria-hidden="true">↓</span></a>
+                    <a class="button button-secondary" href="https://github.com/squaredlemon/LemonSync">View on GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="hero-proof">
+                    <img class="creator-proof-avatar" src="../assets/squaredlemon-profile.png" alt="">
+                    <p><strong>Built by Squaredlemon.</strong><br>Independent macOS utility.</p>
+                </div>
+            </div>
+            <div class="sync-preview" aria-label="Illustration of the LemonSync menu bar utility">
+                <div class="sync-preview-top">
+                    <span>LemonSync · Menu Bar</span>
+                    <span class="sync-preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+                <div class="sync-preview-app">
+                    <div class="sync-preview-heading">
+                        <img class="sync-preview-icon" src="../assets/lemonsync-logo.png" alt="LemonSync logo" width="43" height="43">
+                        <span><strong>LemonSync</strong><small>Glorious Model O- Wireless</small></span>
+                        <span class="sync-preview-status">Connected</span>
+                    </div>
+                    <p class="sync-preview-label">LIGHTING PROFILE</p>
+                    <div class="sync-color-row" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="sync-preview-control"><span>DPI stages</span><strong>800 · 1200 · 1600 · 2400</strong></div>
+                    <div class="sync-preview-control"><span>Polling rate</span><strong>1000 Hz</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features section-shell" id="features">
+            <div class="section-heading">
+                <p class="eyebrow">Built for your desk</p>
+                <h2>Hardware control,<br><span>without the bloat.</span></h2>
+                <p>Everyday controls for compatible peripherals, gathered in a lightweight native macOS app.</p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card feature-browser">
+                    <span class="feature-icon" aria-hidden="true">⌘</span>
+                    <p class="feature-kicker">DIRECT HARDWARE ACCESS</p>
+                    <h3>Native IOKit Hardware Sync</h3>
+                    <p>Direct USB/wireless HID control for Glorious Model O- Wireless and RGB gear.</p>
+                </article>
+                <article class="feature-card feature-planning">
+                    <span class="feature-icon" aria-hidden="true">◉</span>
+                    <p class="feature-kicker">READY FROM THE MENU BAR</p>
+                    <h3>Menu Bar Quick Popover</h3>
+                    <p>One-click color switching, presets, and Launch at Login.</p>
+                </article>
+                <article class="feature-card feature-focus">
+                    <span class="feature-icon" aria-hidden="true">◷</span>
+                    <p class="feature-kicker">TUNED TO YOUR PLAY</p>
+                    <h3>4-Stage DPI &amp; Polling Rate</h3>
+                    <p>Set 400–3200+ DPI stages and choose a 125–1000 Hz polling rate.</p>
+                </article>
+                <article class="feature-card feature-personal">
+                    <span class="feature-icon" aria-hidden="true">✳</span>
+                    <p class="feature-kicker">SAVE YOUR SETUP</p>
+                    <h3>Saved Desk Profiles</h3>
+                    <p>Lemon Glow, Gaming Cyan, Chill Breathing, and Stealth Off profiles with auto-restore.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="download-section section-shell" id="install">
+            <div class="download-card sync-install">
+                <div class="download-copy">
+                    <p class="eyebrow">First-time launch</p>
+                    <h2>Open LemonSync<br><span>on your Mac.</span></h2>
+                    <p>Because LemonSync is a free, independent macOS app, macOS may ask you to approve it the first time you open it.</p>
+                    <ol class="sync-steps">
+                        <li>Open LemonSync-macOS.dmg and drag LemonSync to Applications.</li>
+                        <li>Double-click LemonSync to open it once.</li>
+                        <li>Open System Settings → Privacy &amp; Security and click “Open Anyway”.</li>
+                    </ol>
+                    <p class="release-note">No DMG release is published yet. Check the LemonSync GitHub releases page for the installer when it becomes available.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="../" aria-label="Squaredlemon home">
+            <img src="../assets/lemon-station-mark.svg" alt="" width="34" height="34">
+            <span>Lemon<span class="brand-light">Sync</span></span>
+        </a>
+        <p class="footer-credit"><img src="../assets/squaredlemon-profile.png" alt="" width="24" height="24">Built by Squaredlemon</p>
+        <div class="footer-links">
+            <a href="../#projects">All Projects</a>
+            <a href="https://github.com/squaredlemon/LemonSync">GitHub</a>
+            <a href="https://github.com/squaredlemon/LemonSync/releases">Releases</a>
+            <a href="https://linktr.ee/Squaredlemon">Linktree</a>
+            <a href="https://github.com/squaredlemon/Lemon-Station/issues">Support</a>
+        </div>
+        <small>© <span id="currentYear"></span> Squaredlemon</small>
+    </footer>
+</body>
+</html>

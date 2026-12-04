@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f8ef">
+    <meta name="description" content="LemonStation: The Browser brings web browsing, daily plans, focus tools, and favorite links together in one personal workspace.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="LemonStation: The Browser">
+    <meta property="og:description" content="A calmer home for browsing, daily plans, focus tools, and favorite links.">
+    <meta property="og:image" content="../assets/lemon-station-mark.svg">
+    <link rel="canonical" href="https://lemonstation.app/LemonStation/">
+    <title>LemonStation: The Browser</title>
+    <link rel="icon" href="../assets/lemon-station-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../script.js" defer></script>
+</head>
+<body class="lemon-browser-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="brand" href="../" aria-label="LemonStation project hub">
+            <img src="../assets/lemon-station-mark.svg" alt="" width="40" height="40">
+            <span class="brand-copy">
+                <span>Lemon<span class="brand-light">Station</span></span>
+                <span class="brand-credit"><img src="../assets/squaredlemon-profile.png" alt="Squaredlemon profile picture" width="17" height="17">Built by Squaredlemon</span>
+            </span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation">
+            <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+            <a href="../#projects">← All Projects</a>
+            <a href="#features">Features</a>
+            <a href="#downloads">Downloads</a>
+            <a href="../#feedback">Support</a>
+            <a class="nav-cta" href="https://squaredlemon.github.io/Lemon-Station/">Open Browser <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero section-shell">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> A browser and workspace, together</p>
+                <h1>LemonStation:<br><span>The Browser</span></h1>
+                <p class="hero-description">A calmer home for browsing, daily plans, focus tools, and favorite links. Open the web app in your browser or download the project to run locally.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="https://squaredlemon.github.io/Lemon-Station/">Open LemonStation <span aria-hidden="true">↗</span></a>
+                    <a class="button button-secondary" href="#features">Explore features <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="hero-proof">
+                    <img class="creator-proof-avatar" src="../assets/squaredlemon-profile.png" alt="">
+                    <p><strong>Built by Squaredlemon.</strong><br>A personal browser and workspace.</p>
+                </div>
+            </div>
+
+            <div class="product-scene" aria-label="Illustration of the LemonStation browser workspace">
+                <div class="scene-orbit orbit-one"></div>
+                <div class="scene-orbit orbit-two"></div>
+                <div class="floating-note note-top"><span>☀</span> A fresh start</div>
+                <div class="floating-note note-bottom"><span class="note-check">✓</span> One thing at a time</div>
+                <div class="product-window">
+                    <div class="window-top">
+                        <div class="window-brand"><img src="../assets/lemon-station-mark.svg" alt=""><span>LemonStation</span></div>
+                        <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="window-body">
+                        <aside class="mock-sidebar" aria-hidden="true">
+                            <div class="mock-search">⌕ <span>Jump to anything</span></div>
+                            <div class="mock-nav active"><span>⌂</span> Home Base</div>
+                            <div class="mock-nav"><span>◉</span> Browser</div>
+                            <div class="mock-nav"><span>◷</span> Flow Timer</div>
+                            <div class="mock-nav"><span>♫</span> Spotify Lounge</div>
+                            <div class="mock-nav"><span>▤</span> Tasks</div>
+                            <div class="mock-nav"><span>⚙</span> Theme Config</div>
+                            <div class="mock-sidebar-footer"><span>🍋</span><span>Make today yours</span></div>
+                        </aside>
+                        <div class="mock-content">
+                            <div class="mock-greeting">
+                                <span class="mock-date">MONDAY, OCTOBER 12</span>
+                                <div class="mock-time">09:41 <span>AM</span></div>
+                                <h2>Good morning, Alex.</h2>
+                                <p>A little progress is still progress.</p>
+                                <span class="hero-lemon" aria-hidden="true">🍋</span>
+                            </div>
+                            <div class="mock-searchbar">⌕ <span>Search or enter a web address…</span><b>Search</b></div>
+                            <div class="mock-section-heading"><span>YOUR EVERYDAY SHORTCUTS</span><span>Customize</span></div>
+                            <div class="mock-shortcuts">
+                                <div><span>◈</span> Linktree</div><div><span>⌘</span> GitHub</div><div><span>◉</span> Modrinth</div>
+                            </div>
+                            <div class="mock-bottom-grid">
+                                <div class="mock-widget">
+                                    <div class="widget-heading"><span>DAILY CHECK-IN</span><span>1 / 4</span></div>
+                                    <p><b class="checked">✓</b> Drink a glass of water</p>
+                                    <p><b></b> Choose one priority</p>
+                                    <div class="mock-progress"><i></i></div>
+                                </div>
+                                <div class="mock-widget focus-widget">
+                                    <span class="focus-label">A MOMENT OF FOCUS</span>
+                                    <div class="focus-time">25:00</div>
+                                    <span class="focus-button">Start a session</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <span class="sparkle sparkle-one" aria-hidden="true">✳</span>
+                <span class="sparkle sparkle-two" aria-hidden="true">✦</span>
+            </div>
+        </section>
+
+        <section class="features section-shell" id="features">
+            <div class="section-heading">
+                <p class="eyebrow">Browse at your pace</p>
+                <h2>More than a new tab.<br><span>A space for your day.</span></h2>
+                <p>Bring your browser, shortcuts, and everyday tools together in one flexible workspace.</p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card feature-browser">
+                    <span class="feature-icon" aria-hidden="true">◉</span>
+                    <p class="feature-kicker">BROWSE WITH ROOM TO THINK</p>
+                    <h3>Browser workspace</h3>
+                    <p>Search the web, organize tabs, and keep favorite pages close at hand.</p>
+                </article>
+                <article class="feature-card feature-planning">
+                    <span class="feature-icon" aria-hidden="true">☑</span>
+                    <p class="feature-kicker">A CLEARER HEAD</p>
+                    <h3>Daily tools</h3>
+                    <p>Keep tasks, quick notes, favorite links, and useful widgets together.</p>
+                </article>
+                <article class="feature-card feature-focus">
+                    <span class="feature-icon" aria-hidden="true">◷</span>
+                    <p class="feature-kicker">FOCUS, AT YOUR PACE</p>
+                    <h3>Focus and reading tools</h3>
+                    <p>Use Focus mode, Reader mode, tab groups, and split view to shape your browsing session.</p>
+                </article>
+                <article class="feature-card feature-personal">
+                    <span class="feature-icon" aria-hidden="true">✳</span>
+                    <p class="feature-kicker">MAKE IT YOURS</p>
+                    <h3>Personal workspaces</h3>
+                    <p>Choose your theme and keep everyday, development, and entertainment spaces organized.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="download-section section-shell" id="downloads">
+            <div class="download-card">
+                <div class="download-copy">
+                    <p class="eyebrow">Start wherever you are</p>
+                    <h2>Open in your browser.<br><span>Make it your own.</span></h2>
+                    <p>Use LemonStation on the web with no setup, or download the project ZIP to run it locally.</p>
+                    <div class="download-actions">
+                        <a class="button button-primary" href="https://squaredlemon.github.io/Lemon-Station/">Open the web app <span aria-hidden="true">↗</span></a>
+                        <a class="button button-download" href="../downloads/Lemon-Station.zip" download="Lemon-Station.zip">Download project ZIP <span aria-hidden="true">↓</span></a>
+                    </div>
+                    <p class="download-footnote">The ZIP contains project files and setup instructions, not a one-click installer. The native desktop app is macOS-only.</p>
+                </div>
+                <div class="download-art" aria-hidden="true">
+                    <div class="download-sun"></div>
+                    <div class="download-lemon">🍋</div>
+                    <div class="download-leaf"></div>
+                    <span class="download-wordmark">A fresh space<br>for everyday.</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="../" aria-label="LemonStation project hub">
+            <img src="../assets/lemon-station-mark.svg" alt="" width="34" height="34">
+            <span>Lemon<span class="brand-light">Station</span></span>
+        </a>
+        <p class="footer-credit"><img src="../assets/squaredlemon-profile.png" alt="" width="24" height="24">Built by Squaredlemon</p>
+        <div class="footer-links">
+            <a href="../#projects">All Projects</a>
+            <a href="https://squaredlemon.github.io/Lemon-Station/">Open Browser</a>
+            <a href="https://github.com/squaredlemon/Lemon-Station">GitHub</a>
+            <a href="https://linktr.ee/Squaredlemon">Linktree</a>
+            <a href="../#feedback">Support</a>
+        </div>
+        <small>© <span id="currentYear"></span> Squaredlemon</small>
+    </footer>
+</body>
+</html>

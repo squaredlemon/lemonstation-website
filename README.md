@@ -1,6 +1,8 @@
 # Lemon Station website
 
-This repository contains the Lemon Station marketing site. Cloudflare Pages builds the static site at `/` and copies the current `app` branch of [Lemon-Station](https://github.com/squaredlemon/Lemon-Station) into `/test/`.
+This repository contains the LemonStation project hub. Cloudflare Pages builds the central site at `/`, publishes LemonStation: The Browser at `/LemonStation/` and LemonSync at `/LemonSync/`, and copies the current `app` branch of [Lemon-Station](https://github.com/squaredlemon/Lemon-Station) into `/test/`.
+
+The LemonSync page links to the project's GitHub releases. Publish a macOS DMG release there before advertising the installer as available.
 
 ## Cloudflare Pages setup
 

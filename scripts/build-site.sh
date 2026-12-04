@@ -14,14 +14,18 @@ trap cleanup EXIT HUP INT TERM
 git clone --quiet --depth 1 --branch app \
     https://github.com/squaredlemon/Lemon-Station.git "$app_root"
 
-mkdir -p "$output_root/assets" "$output_root/downloads" \
+mkdir -p "$output_root/assets" "$output_root/downloads" "$output_root/LemonSync" "$output_root/LemonStation" \
     "$output_root/test/assets" "$output_root/test/src/css" "$output_root/test/src/js"
 
 cp "$project_root/index.html" "$output_root/index.html"
 cp "$project_root/styles.css" "$output_root/styles.css"
 cp "$project_root/script.js" "$output_root/script.js"
 cp "$project_root/assets/lemon-station-mark.svg" "$output_root/assets/lemon-station-mark.svg"
+cp "$project_root/assets/lemonsync-logo.png" "$output_root/assets/lemonsync-logo.png"
+cp "$project_root/assets/squaredlemon-profile.png" "$output_root/assets/squaredlemon-profile.png"
 cp "$project_root/downloads/Lemon-Station.zip" "$output_root/downloads/Lemon-Station.zip"
+cp "$project_root/LemonSync/index.html" "$output_root/LemonSync/index.html"
+cp "$project_root/LemonStation/index.html" "$output_root/LemonStation/index.html"
 
 cp "$app_root/index.html" "$output_root/test/index.html"
 cp "$app_root/assets/squaredlemon-profile.png" "$output_root/test/assets/squaredlemon-profile.png"
@@ -29,4 +33,5 @@ cp "$app_root/src/css/styles.css" "$output_root/test/src/css/styles.css"
 cp "$app_root/src/js/"*.js "$output_root/test/src/js/"
 printf 'Prepared Lemon Station website in %s\n' "$output_root"
 printf '  showcase: https://lemonstation.app/\n'
+printf '  browser:  https://lemonstation.app/LemonStation/\n'
 printf '  app:      https://lemonstation.app/test/\n'
