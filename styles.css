@@ -325,6 +325,7 @@ h1, h2, h3, p { margin-top: 0; }
 .feature-actions .text-link { font-size: .82rem; }
 .lemonsync-card-logo { display: block; width: 44px; height: 44px; padding: 2px; border: 1px solid rgba(126,149,72,.14); border-radius: 12px; background: white; object-fit: contain; }
 .browser-card-logo { display: block; width: 44px; height: 44px; padding: 2px; border: 1px solid rgba(126,149,72,.14); border-radius: 12px; background: white; object-fit: contain; }
+.arcade-card-logo { display: block; width: 44px; height: 44px; padding: 2px; border: 1px solid rgba(126,149,72,.14); border-radius: 12px; background: #fff8cc; object-fit: contain; }
 .lemonsync-page .hero-copy { max-width: 610px; }
 .lemonsync-page .hero h1 { font-size: clamp(3.2rem, 6vw, 5rem); }
 .lemonsync-page .hero h1 span { display: block; margin-top: 8px; color: #536a4c; font-size: .54em; letter-spacing: -.055em; line-height: 1.18; }
