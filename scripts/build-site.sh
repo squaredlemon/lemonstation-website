@@ -23,7 +23,6 @@ cp "$project_root/script.js" "$output_root/script.js"
 cp "$project_root/assets/lemon-station-mark.svg" "$output_root/assets/lemon-station-mark.svg"
 cp "$project_root/assets/lemonsync-logo.png" "$output_root/assets/lemonsync-logo.png"
 cp "$project_root/assets/squaredlemon-profile.png" "$output_root/assets/squaredlemon-profile.png"
-cp "$project_root/downloads/Lemon-Station.zip" "$output_root/downloads/Lemon-Station.zip"
 cp "$project_root/LemonSync/index.html" "$output_root/LemonSync/index.html"
 cp "$project_root/LemonStation/index.html" "$output_root/LemonStation/index.html"
 
