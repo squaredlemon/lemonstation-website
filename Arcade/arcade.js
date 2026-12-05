@@ -7,6 +7,12 @@
     const MAX_LIVES = 3;
     const PLAYER_Y = HEIGHT - 76;
     const SCORE_KEY = 'lemon-arcade-v1';
+    const ZONES = [
+        { name: 'Sunny Grove', skyTop: '#eaf2c9', skyMiddle: '#d7e8b3', ground: '#9cc18a', far: '#b2d291', near: '#8fba79', floor: '#82ad6d', orb: 'rgba(255,239,153,.72)', orbGlow: 'rgba(255,239,153,.28)', orbFade: 'rgba(255,239,153,0)' },
+        { name: 'Golden Hour', skyTop: '#f9e3b1', skyMiddle: '#edc59d', ground: '#c99576', far: '#e0b08a', near: '#c28e70', floor: '#ad785f', orb: 'rgba(255,221,144,.72)', orbGlow: 'rgba(255,221,144,.28)', orbFade: 'rgba(255,221,144,0)' },
+        { name: 'Berry Twilight', skyTop: '#e7d4e7', skyMiddle: '#cbb5d6', ground: '#9685ae', far: '#c2a8d1', near: '#9880b2', floor: '#806c9a', orb: 'rgba(255,223,203,.65)', orbGlow: 'rgba(255,223,203,.25)', orbFade: 'rgba(255,223,203,0)' },
+        { name: 'Moonlit Grove', skyTop: '#bfd8d1', skyMiddle: '#86b0a7', ground: '#56877c', far: '#82a99f', near: '#5e897f', floor: '#47756d', orb: 'rgba(228,248,219,.75)', orbGlow: 'rgba(228,248,219,.24)', orbFade: 'rgba(228,248,219,0)' }
+    ];
     const canvas = document.getElementById('gameCanvas');
     const context = canvas.getContext('2d');
     const overlay = document.getElementById('gameOverlay');
@@ -19,9 +25,17 @@
     const scoreValue = document.getElementById('scoreValue');
     const timeValue = document.getElementById('timeValue');
     const streakValue = document.getElementById('streakValue');
+    const streakTrack = document.getElementById('streakTrack');
+    const streakProgress = document.getElementById('streakProgress');
     const heroStartButton = document.getElementById('heroStartButton');
     const livesValue = document.getElementById('livesValue');
     const livesText = livesValue.querySelector('span');
+    const zoneName = document.getElementById('zoneName');
+    const zoneNumber = document.getElementById('zoneNumber');
+    const runProgress = document.getElementById('runProgress');
+    const runProgressFill = document.getElementById('runProgressFill');
+    const boostButton = document.getElementById('boostButton');
+    const boostLabel = document.getElementById('boostLabel');
     const pauseButton = document.getElementById('pauseButton');
     const soundButton = document.getElementById('soundButton');
     const message = document.getElementById('gameMessage');
@@ -35,6 +49,8 @@
     const sharedChallenge = document.getElementById('sharedChallenge');
     const modeButtons = Array.from(document.querySelectorAll('.mode-button'));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mascotImage = new Image();
+    mascotImage.src = '../assets/lemon-dash-mascot.svg';
 
     const query = new URLSearchParams(window.location.search);
     const sharedMode = query.get('mode') === 'practice' ? 'practice' : 'daily';
@@ -54,8 +70,12 @@
     let elapsed = 0;
     let spawnClock = 0;
     let playerX = WIDTH / 2;
+    let playerFacing = 1;
     let pointerTarget = null;
     let shieldUntil = 0;
+    let boostTimer = 0;
+    let boostCooldown = 0;
+    let zoneIndex = 0;
     let screenShake = 0;
     let lastTimestamp = 0;
     let frameId = 0;
@@ -209,8 +229,41 @@
         timeValue.firstChild.nodeValue = String(Math.max(0, Math.ceil(timeLeft)));
         timeValue.classList.toggle('is-urgent', timeLeft <= 10);
         streakValue.textContent = `×${streak}`;
+        const streakStep = streak % 5 || (streak > 0 ? 5 : 0);
+        streakProgress.style.width = `${streakStep * 20}%`;
+        streakTrack.setAttribute('aria-valuenow', String(streakStep));
         livesText.textContent = `${'♥ '.repeat(lives)}${'♡ '.repeat(MAX_LIVES - lives)}`.trim();
         livesValue.setAttribute('aria-label', `${lives} ${lives === 1 ? 'life' : 'lives'} remaining`);
+        updateBoostControl();
+    }
+
+    function updateBoostControl() {
+        const active = gameState === 'playing';
+        const ready = active && boostCooldown <= 0;
+        boostButton.disabled = !ready;
+        boostButton.classList.toggle('is-ready', ready);
+        boostLabel.textContent = !active
+            ? 'Boost · Shift'
+            : boostTimer > 0
+                ? 'Boosting!'
+                : boostCooldown > 0
+                    ? `Boost ${Math.ceil(boostCooldown)}s`
+                    : 'Boost · Shift';
+        boostButton.setAttribute('aria-label', ready ? 'Use zest boost, press Shift' : `Zest boost${boostCooldown > 0 ? ` recharges in ${Math.ceil(boostCooldown)} seconds` : ''}`);
+    }
+
+    function updateRunProgress() {
+        const nextZone = Math.min(ZONES.length - 1, Math.floor(elapsed / (RUN_SECONDS / ZONES.length)));
+        const progress = Math.min(RUN_SECONDS, elapsed);
+        if (nextZone !== zoneIndex) {
+            zoneIndex = nextZone;
+            if (gameState === 'playing') setMessage(`${ZONES[zoneIndex].name}! Keep dashing.`);
+        }
+        zoneName.textContent = ZONES[zoneIndex].name;
+        zoneNumber.textContent = `ZONE ${String(zoneIndex + 1).padStart(2, '0')} / ${String(ZONES.length).padStart(2, '0')}`;
+        runProgressFill.style.width = `${(progress / RUN_SECONDS) * 100}%`;
+        runProgress.setAttribute('aria-valuenow', String(Math.floor(progress)));
+        runProgress.setAttribute('aria-valuetext', `${ZONES[zoneIndex].name}, ${Math.floor(progress)} seconds elapsed`);
     }
 
     function showOverlay(screen) {
@@ -221,19 +274,19 @@
         shareButton.hidden = !isOver;
 
         if (isReady) {
-            overlayTitle.textContent = 'Ready to get zesty?';
+            overlayTitle.textContent = 'Ready for a run?';
             overlayCopy.textContent = selectedMode === 'daily'
-                ? 'Catch bright lemons for points, grab golden stars for a shield, and steer clear of rotten fruit.'
-                : 'Practice is a fresh random run. Catch lemons, find golden stars, and keep the rotten fruit away.';
+                ? 'Catch lemons, scoop up mint leaves, and grab golden stars for a shield. Use your squeeze boost to zip out of trouble.'
+                : 'Practice is a fresh random run. Catch lemons, find mint leaves and golden stars, and boost past rotten fruit.';
             overlayPrimary.innerHTML = `${selectedMode === 'daily' ? 'Start today’s dash' : 'Start practice run'} <span aria-hidden="true">→</span>`;
-            overlayHint.textContent = '← → or A / D to move · Space to pause';
+            overlayHint.textContent = '← → or A / D to move · Shift to boost · Space to pause';
         } else if (isPaused) {
             overlayTitle.textContent = 'Catch your breath.';
             overlayCopy.textContent = 'Your run is paused. The clock is stopped until you jump back in.';
             overlayPrimary.innerHTML = 'Resume run <span aria-hidden="true">→</span>';
             overlayHint.textContent = 'Press Space or choose Resume when you’re ready.';
         } else if (isOver) {
-            overlayTitle.textContent = finishReason === 'lives' ? 'Too much rotten luck!' : 'Time’s up!';
+            overlayTitle.textContent = finishReason === 'lives' ? 'Run over' : 'Time’s up!';
             overlayCopy.textContent = `You scored ${formatScore(score)} points${streak >= 5 ? ` and reached a ×${streak} streak` : ''}. Your best is saved on this device.`;
             overlayPrimary.innerHTML = 'Run it back <span aria-hidden="true">↻</span>';
             overlayHint.textContent = selectedMode === 'daily' ? 'Send today’s pattern to a friend and see who gets the zest.' : 'Practice scores count toward your personal best.';
@@ -258,8 +311,12 @@
         elapsed = 0;
         spawnClock = 0.45;
         playerX = WIDTH / 2;
+        playerFacing = 1;
         pointerTarget = null;
         shieldUntil = 0;
+        boostTimer = 0;
+        boostCooldown = 0;
+        zoneIndex = 0;
         screenShake = 0;
         lastTimestamp = 0;
         entities.length = 0;
@@ -269,6 +326,7 @@
         keys.right = false;
         spawnRandom = selectedMode === 'daily' ? seededRandom(hashString(`lemon-dash:${challengeDate}`)) : Math.random;
         updateHUD();
+        updateRunProgress();
         setMessage('', 0);
         draw(0);
     }
@@ -285,6 +343,7 @@
         overlay.hidden = true;
         pauseButton.disabled = false;
         pauseButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause';
+        updateBoostControl();
         canvas.focus({ preventScroll: true });
         lastTimestamp = 0;
         frameId = window.requestAnimationFrame(frame);
@@ -297,6 +356,7 @@
         frameId = 0;
         clearMovement();
         pauseButton.innerHTML = '<span aria-hidden="true">▶</span> Resume';
+        updateBoostControl();
         showOverlay('paused');
     }
 
@@ -305,6 +365,7 @@
         gameState = 'playing';
         overlay.hidden = true;
         pauseButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause';
+        updateBoostControl();
         lastTimestamp = 0;
         frameId = window.requestAnimationFrame(frame);
         canvas.focus({ preventScroll: true });
@@ -317,6 +378,7 @@
         frameId = 0;
         clearMovement();
         pauseButton.disabled = true;
+        updateBoostControl();
         modeButtons.forEach((button) => { button.disabled = false; });
         saveRecords();
         showOverlay('over');
@@ -337,11 +399,19 @@
     function update(delta) {
         elapsed += delta;
         timeLeft = Math.max(0, RUN_SECONDS - elapsed);
+        updateRunProgress();
+        const boosting = boostTimer > 0;
+        boostTimer = Math.max(0, boostTimer - delta);
+        boostCooldown = Math.max(0, boostCooldown - delta);
+        updateBoostControl();
         const direction = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
         if (pointerTarget !== null) {
-            playerX += (pointerTarget - playerX) * Math.min(1, delta * 11);
+            const pointerDirection = Math.sign(pointerTarget - playerX);
+            if (pointerDirection) playerFacing = pointerDirection;
+            playerX += (pointerTarget - playerX) * Math.min(1, delta * (boosting ? 22 : 11));
         } else {
-            playerX += direction * (440 + Math.min(elapsed * 2.2, 95)) * delta;
+            if (direction) playerFacing = direction;
+            playerX += direction * (440 + Math.min(elapsed * 2.2, 95)) * delta * (boosting ? 2.15 : 1);
         }
         playerX = Math.max(52, Math.min(WIDTH - 52, playerX));
 
@@ -397,14 +467,14 @@
 
     function spawnFruit(difficulty) {
         const roll = spawnRandom();
-        const type = roll < 0.66 ? 'lemon' : roll < 0.89 ? 'rotten' : 'gold';
-        const radius = type === 'gold' ? 23 : type === 'rotten' ? 26 : 25;
+        const type = roll < 0.58 ? 'lemon' : roll < 0.79 ? 'rotten' : roll < 0.91 ? 'gold' : 'mint';
+        const radius = type === 'gold' ? 23 : type === 'rotten' ? 26 : type === 'mint' ? 22 : 25;
         entities.push({
             type,
             x: 48 + spawnRandom() * (WIDTH - 96),
             y: -radius - spawnRandom() * 42,
             radius,
-            speed: 175 + difficulty * 34 + spawnRandom() * 55,
+            speed: (175 + difficulty * 34 + spawnRandom() * 55) * (type === 'mint' ? 0.92 : 1),
             drift: (spawnRandom() - 0.5) * (38 + difficulty * 5),
             rotation: spawnRandom() * Math.PI * 2,
             spin: (spawnRandom() - 0.5) * 2.4
@@ -428,6 +498,14 @@
             addFloater(fruit.x, fruit.y - 12, 'GOLDEN +50', '#a17a18');
             setMessage('Golden star! +50 points and a short shield.');
             playSound('gold');
+        } else if (fruit.type === 'mint') {
+            score += 25;
+            const restored = lives < MAX_LIVES;
+            lives = Math.min(MAX_LIVES, lives + 1);
+            burst(fruit.x, fruit.y, ['#c5ed91', '#83b86d', '#efffc4', '#fff8d2'], 18);
+            addFloater(fruit.x, fruit.y - 12, restored ? 'HEART +25' : 'FRESH +25', '#4b8055');
+            setMessage(restored ? 'Mint leaf collected. Heart restored, +25 points.' : 'Mint leaf collected. +25 points.');
+            playSound('mint');
         } else if (elapsed < shieldUntil) {
             burst(fruit.x, fruit.y, ['#d8f39a', '#f3d54e', '#ffffff'], 15);
             addFloater(fruit.x, fruit.y - 8, 'SHIELDED!', '#476d50');
@@ -481,15 +559,16 @@
     }
 
     function drawBackground(timestamp) {
+        const palette = ZONES[zoneIndex];
         const sky = context.createLinearGradient(0, 0, 0, HEIGHT);
-        sky.addColorStop(0, '#eaf2c9');
-        sky.addColorStop(0.58, '#d7e8b3');
-        sky.addColorStop(1, '#9cc18a');
+        sky.addColorStop(0, palette.skyTop);
+        sky.addColorStop(0.58, palette.skyMiddle);
+        sky.addColorStop(1, palette.ground);
         context.fillStyle = sky;
         context.fillRect(0, 0, WIDTH, HEIGHT);
 
         context.save();
-        context.globalAlpha = 0.5;
+        context.globalAlpha = zoneIndex === 3 ? 0.2 : 0.46;
         for (let index = 0; index < 12; index += 1) {
             const drift = reduceMotion ? 0 : Math.sin(elapsed * 0.24 + index) * 8;
             const x = (index * 103 + drift) % (WIDTH + 100) - 30;
@@ -499,15 +578,28 @@
         context.restore();
 
         const sun = context.createRadialGradient(WIDTH * 0.78, HEIGHT * 0.19, 3, WIDTH * 0.78, HEIGHT * 0.19, 150);
-        sun.addColorStop(0, 'rgba(255,244,163,.9)');
-        sun.addColorStop(0.6, 'rgba(255,239,153,.28)');
-        sun.addColorStop(1, 'rgba(255,239,153,0)');
+        sun.addColorStop(0, palette.orb);
+        sun.addColorStop(0.6, palette.orbGlow);
+        sun.addColorStop(1, palette.orbFade);
         context.fillStyle = sun;
         context.fillRect(WIDTH * 0.57, 0, WIDTH * 0.42, HEIGHT * 0.48);
         context.beginPath();
         context.arc(WIDTH * 0.78, HEIGHT * 0.19, 49, 0, Math.PI * 2);
-        context.fillStyle = 'rgba(255,239,153,.68)';
+        context.fillStyle = palette.orb;
         context.fill();
+        if (zoneIndex >= 2) {
+            context.save();
+            for (let index = 0; index < 28; index += 1) {
+                const x = (index * 137 + 41) % WIDTH;
+                const y = 25 + ((index * 71) % 255);
+                context.globalAlpha = 0.25 + (Math.sin(timestamp * 0.002 + index) + 1) * 0.17;
+                context.beginPath();
+                context.arc(x, y, index % 4 === 0 ? 2.2 : 1.2, 0, Math.PI * 2);
+                context.fillStyle = '#fff9df';
+                context.fill();
+            }
+            context.restore();
+        }
 
         context.beginPath();
         context.moveTo(0, 360);
@@ -516,7 +608,7 @@
         context.lineTo(WIDTH, HEIGHT);
         context.lineTo(0, HEIGHT);
         context.closePath();
-        context.fillStyle = '#b2d291';
+        context.fillStyle = palette.far;
         context.fill();
 
         context.beginPath();
@@ -526,7 +618,7 @@
         context.lineTo(WIDTH, HEIGHT);
         context.lineTo(0, HEIGHT);
         context.closePath();
-        context.fillStyle = '#8fba79';
+        context.fillStyle = palette.near;
         context.fill();
 
         context.fillStyle = 'rgba(73,119,70,.19)';
@@ -538,7 +630,7 @@
             context.fill();
         }
 
-        context.fillStyle = '#82ad6d';
+        context.fillStyle = palette.floor;
         context.fillRect(0, HEIGHT - 34, WIDTH, 34);
         context.fillStyle = 'rgba(250,255,225,.2)';
         context.fillRect(0, HEIGHT - 34, WIDTH, 2);
@@ -546,7 +638,7 @@
         for (let x = 20; x < WIDTH; x += 38) {
             context.beginPath();
             context.ellipse(x + ((timestamp / 180) % 38), HEIGHT - 12, 9, 2.5, 0, 0, Math.PI * 2);
-            context.fillStyle = '#e9f2cd';
+            context.fillStyle = zoneIndex === 3 ? '#cce7c9' : '#e9f2cd';
             context.fill();
         }
         context.globalAlpha = 1;
@@ -580,10 +672,12 @@
             context.strokeStyle = '#d4a92c';
             context.lineWidth = 2;
             context.stroke();
+        } else if (fruit.type === 'mint') {
+            drawMintLeaf(fruit.radius);
         } else if (fruit.type === 'rotten') {
             drawRottenFruit(fruit.radius);
         } else {
-            drawLemonShape(fruit.radius * 1.15, fruit.radius * 0.82);
+            drawLemonShape(fruit.radius * 0.94, fruit.radius * 0.94);
         }
         context.restore();
     }
@@ -594,32 +688,69 @@
         gradient.addColorStop(0.58, '#f4d448');
         gradient.addColorStop(1, '#e8be2e');
         context.beginPath();
-        context.moveTo(-rx, 0);
-        context.bezierCurveTo(-rx * 0.84, -ry * 0.8, -rx * 0.26, -ry * 1.12, rx * 0.2, -ry);
-        context.bezierCurveTo(rx * 0.65, -ry * 0.92, rx * 1.05, -ry * 0.25, rx, 0);
-        context.bezierCurveTo(rx * 0.8, ry * 0.78, rx * 0.23, ry * 1.1, -rx * 0.25, ry);
-        context.bezierCurveTo(-rx * 0.68, ry * 0.88, -rx * 1.04, ry * 0.3, -rx, 0);
+        context.moveTo(-rx * 0.53, -ry);
+        context.quadraticCurveTo(-rx, -ry, -rx, -ry * 0.52);
+        context.lineTo(-rx, -ry * 0.4);
+        context.quadraticCurveTo(-rx * 1.05, -ry * 0.28, -rx, -ry * 0.12);
+        context.lineTo(-rx, ry * 0.52);
+        context.quadraticCurveTo(-rx, ry, -rx * 0.53, ry);
+        context.lineTo(rx * 0.53, ry);
+        context.quadraticCurveTo(rx, ry, rx, ry * 0.52);
+        context.lineTo(rx, -ry * 0.52);
+        context.quadraticCurveTo(rx, -ry, rx * 0.53, -ry);
+        context.closePath();
         context.closePath();
         context.fillStyle = gradient;
         context.fill();
         context.lineWidth = Math.max(1.4, rx * 0.07);
-        context.strokeStyle = 'rgba(190,153,31,.45)';
+        context.strokeStyle = 'rgba(176,132,27,.56)';
         context.stroke();
         context.beginPath();
-        context.ellipse(-rx * 0.28, -ry * 0.32, rx * 0.22, ry * 0.1, -0.45, 0, Math.PI * 2);
-        context.fillStyle = 'rgba(255,255,226,.52)';
+        context.ellipse(-rx * 0.26, -ry * 0.35, rx * 0.29, ry * 0.11, -0.42, 0, Math.PI * 2);
+        context.fillStyle = 'rgba(255,255,235,.64)';
         context.fill();
         context.beginPath();
-        context.ellipse(rx * 0.28, -ry * 0.82, rx * 0.19, ry * 0.1, -0.7, 0, Math.PI * 2);
+        context.moveTo(rx * 0.08, -ry * 0.91);
+        context.quadraticCurveTo(rx * 0.22, -ry * 1.14, rx * 0.5, -ry * 1.08);
+        context.quadraticCurveTo(rx * 0.39, -ry * 0.89, rx * 0.08, -ry * 0.91);
         context.fillStyle = '#6f9955';
         context.fill();
-        context.beginPath();
-        context.moveTo(rx * 0.28, -ry * 0.8);
-        context.quadraticCurveTo(rx * 0.38, -ry * 1.12, rx * 0.62, -ry * 1.04);
-        context.strokeStyle = '#587d49';
-        context.lineWidth = Math.max(1.3, rx * 0.06);
-        context.lineCap = 'round';
-        context.stroke();
+        context.fillStyle = 'rgba(172,127,25,.34)';
+        [[-0.42, 0.16], [-0.24, 0.58], [0.18, 0.69], [0.45, 0.3], [0.38, -0.33], [-0.08, -0.56]].forEach(([x, y]) => {
+            context.beginPath();
+            context.arc(x * rx, y * ry, Math.max(0.7, rx * 0.035), 0, Math.PI * 2);
+            context.fill();
+        });
+    }
+
+    function drawMintLeaf(radius) {
+        context.save();
+        context.rotate(-0.15);
+        context.shadowColor = 'rgba(69,130,79,.32)';
+        context.shadowBlur = 12;
+        const gradient = context.createLinearGradient(-radius, -radius, radius, radius);
+        gradient.addColorStop(0, '#dbf29a');
+        gradient.addColorStop(0.55, '#8fc778');
+        gradient.addColorStop(1, '#5c9b68');
+        context.fillStyle = gradient;
+        context.strokeStyle = '#4d875a';
+        context.lineWidth = 2;
+        [-1, 1].forEach((side) => {
+            context.beginPath();
+            context.moveTo(-2, 4);
+            context.quadraticCurveTo(side * radius * 0.18, -radius * 1.05, side * radius, -radius * 0.72);
+            context.quadraticCurveTo(side * radius * 0.82, -radius * 0.1, -2, 4);
+            context.fill();
+            context.stroke();
+            context.beginPath();
+            context.moveTo(-1, 3);
+            context.quadraticCurveTo(side * radius * 0.42, -radius * 0.34, side * radius * 0.82, -radius * 0.67);
+            context.strokeStyle = 'rgba(244,255,205,.8)';
+            context.lineWidth = 1.5;
+            context.stroke();
+            context.strokeStyle = '#4d875a';
+        });
+        context.restore();
     }
 
     function drawRottenFruit(radius) {
@@ -627,14 +758,22 @@
         gradient.addColorStop(0, '#b96f64');
         gradient.addColorStop(1, '#76544f');
         context.beginPath();
-        context.ellipse(0, 0, radius, radius * 0.82, 0, 0, Math.PI * 2);
+        context.moveTo(-radius * 0.53, -radius);
+        context.quadraticCurveTo(-radius, -radius, -radius, -radius * 0.52);
+        context.lineTo(-radius, radius * 0.48);
+        context.quadraticCurveTo(-radius, radius, -radius * 0.52, radius);
+        context.lineTo(radius * 0.52, radius);
+        context.quadraticCurveTo(radius, radius, radius, radius * 0.52);
+        context.lineTo(radius, -radius * 0.5);
+        context.quadraticCurveTo(radius, -radius, radius * 0.52, -radius);
+        context.closePath();
         context.fillStyle = gradient;
         context.fill();
         context.lineWidth = 2;
         context.strokeStyle = 'rgba(92,62,54,.52)';
         context.stroke();
         context.fillStyle = 'rgba(72,49,47,.42)';
-        [[-9, -5, 4], [8, 8, 5], [12, -9, 2.5], [-13, 9, 2]].forEach(([x, y, size]) => {
+        [[-12, -11, 5], [-3, -4, 3], [11, -8, 3], [13, 3, 6], [-9, 9, 2.5], [1, 14, 4]].forEach(([x, y, size]) => {
             context.beginPath();
             context.arc(x, y, size, 0, Math.PI * 2);
             context.fill();
@@ -669,25 +808,26 @@
         context.ellipse(0, 28, 48, 9, 0, 0, Math.PI * 2);
         context.fillStyle = 'rgba(51,82,45,.18)';
         context.fill();
-        context.rotate(keys.left ? -0.07 : keys.right ? 0.07 : 0);
-        drawLemonShape(43, 30);
-        context.fillStyle = '#355a40';
-        context.beginPath();
-        context.ellipse(-10, -1, 2.5, 4, 0, 0, Math.PI * 2);
-        context.ellipse(9, -1, 2.5, 4, 0, 0, Math.PI * 2);
-        context.fill();
-        context.beginPath();
-        context.moveTo(-5, 9);
-        context.quadraticCurveTo(0, 14, 6, 9);
-        context.strokeStyle = '#355a40';
-        context.lineWidth = 2.2;
-        context.lineCap = 'round';
-        context.stroke();
-        context.beginPath();
-        context.arc(-19, 7, 4, 0, Math.PI * 2);
-        context.arc(19, 7, 4, 0, Math.PI * 2);
-        context.fillStyle = 'rgba(235,132,89,.38)';
-        context.fill();
+        if (boostTimer > 0 && !reduceMotion) {
+            context.save();
+            context.globalAlpha = Math.min(0.9, boostTimer * 1.5);
+            context.strokeStyle = '#fff1a3';
+            context.lineWidth = 7;
+            context.lineCap = 'round';
+            for (let index = 0; index < 3; index += 1) {
+                context.beginPath();
+                context.moveTo(-playerFacing * 39, -17 + index * 16);
+                context.lineTo(-playerFacing * (62 + index * 5), -17 + index * 16);
+                context.stroke();
+            }
+            context.restore();
+        }
+        context.rotate(playerFacing * (keys.left || keys.right ? 0.055 : 0));
+        if (mascotImage.complete && mascotImage.naturalWidth > 0) {
+            context.drawImage(mascotImage, -61, -58, 122, 116);
+        } else {
+            drawLemonShape(43, 30);
+        }
         context.restore();
     }
 
@@ -769,7 +909,24 @@
             playTone(190, 0.2, 'sawtooth', 0.028);
         } else if (kind === 'shield') {
             playTone(520, 0.11, 'triangle', 0.025);
+        } else if (kind === 'mint') {
+            playTone(660, 0.11, 'triangle', 0.028);
+            playTone(920, 0.14, 'sine', 0.02, 0.06);
+        } else if (kind === 'boost') {
+            playTone(360, 0.08, 'sawtooth', 0.018);
+            playTone(720, 0.14, 'triangle', 0.025, 0.05);
         }
+    }
+
+    function activateBoost() {
+        if (gameState !== 'playing' || boostCooldown > 0) return;
+        boostTimer = 0.62;
+        boostCooldown = 5;
+        burst(playerX - playerFacing * 38, PLAYER_Y, ['#fff0a0', '#f4d447', '#fffbe3', '#91b66e'], 16);
+        addFloater(playerX, PLAYER_Y - 49, 'ZEST BOOST!', '#647b43');
+        setMessage('Boost activated. Cross the grove faster.');
+        updateBoostControl();
+        playSound('boost');
     }
 
     function setSound(enabled) {
@@ -840,7 +997,10 @@
     function onKeyDown(event) {
         if (event.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
         const key = event.key.toLowerCase();
-        if (gameState === 'playing' && ['arrowleft', 'arrowright', 'a', 'd'].includes(key)) {
+        if (gameState === 'playing' && key === 'shift' && !event.repeat) {
+            event.preventDefault();
+            activateBoost();
+        } else if (gameState === 'playing' && ['arrowleft', 'arrowright', 'a', 'd'].includes(key)) {
             event.preventDefault();
             if (key === 'arrowleft' || key === 'a') keys.left = true;
             if (key === 'arrowright' || key === 'd') keys.right = true;
@@ -894,6 +1054,7 @@
         if (gameState === 'playing') pauseGame();
         else if (gameState === 'paused') resumeGame();
     });
+    boostButton.addEventListener('click', activateBoost);
     soundButton.addEventListener('click', () => setSound(!soundEnabled));
     canvas.addEventListener('pointerdown', (event) => {
         if (gameState !== 'playing') return;

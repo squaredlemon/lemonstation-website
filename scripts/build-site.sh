@@ -27,6 +27,7 @@ cp "$project_root/assets/squaredlemons-universe-icon.jpg" "$output_root/assets/s
 cp "$project_root/assets/squaredlemons-universe-village.jpg" "$output_root/assets/squaredlemons-universe-village.jpg"
 cp "$project_root/assets/squaredlemons-lemon-build.jpg" "$output_root/assets/squaredlemons-lemon-build.jpg"
 cp "$project_root/assets/lemon-arcade-mark.svg" "$output_root/assets/lemon-arcade-mark.svg"
+cp "$project_root/assets/lemon-dash-mascot.svg" "$output_root/assets/lemon-dash-mascot.svg"
 cp "$project_root/LemonSync/index.html" "$output_root/LemonSync/index.html"
 cp "$project_root/LemonStation/index.html" "$output_root/LemonStation/index.html"
 cp "$project_root/Minecraft/index.html" "$output_root/Minecraft/index.html"

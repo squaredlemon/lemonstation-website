@@ -13,9 +13,9 @@
     <title>Lemon Arcade — Lemon Dash</title>
     <link rel="icon" href="../assets/lemon-arcade-mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../styles.css?v=lemon-arcade">
-    <link rel="stylesheet" href="arcade.css?v=4">
+    <link rel="stylesheet" href="arcade.css?v=5">
     <script src="../script.js" defer></script>
-    <script src="arcade.js?v=3" defer></script>
+    <script src="arcade.js?v=4" defer></script>
 </head>
 <body class="arcade-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -44,25 +44,25 @@
             <div class="hero-copy">
                 <p class="eyebrow"><span class="eyebrow-dot"></span> LemonStation Arcade • Free to play</p>
                 <h1>Catch the<br><span>good stuff.</span></h1>
-                <p class="hero-description">A tiny arcade break with a big lemon energy. Catch the sunshine, dodge the rotten fruit, and see if today’s run is your best yet.</p>
+                <p class="hero-description">Catch lemons, navigate four shifting groves, and time your boost to cross the field. One minute to set a new personal best.</p>
                 <div class="hero-actions">
                     <button class="button button-primary" id="heroStartButton" type="button">Play today’s challenge <span aria-hidden="true">→</span></button>
                     <a class="button button-secondary" href="#how-to-play">How to play <span aria-hidden="true">↓</span></a>
                 </div>
                 <div class="arcade-hero-notes" aria-label="Game features">
                     <span><i aria-hidden="true">◷</i> 60-second runs</span>
-                    <span><i aria-hidden="true">✦</i> A new daily pattern</span>
-                    <span><i aria-hidden="true">⌂</i> Best scores stay on your device</span>
+                    <span><i aria-hidden="true">✦</i> Four changing zones</span>
+                    <span><i aria-hidden="true">↯</i> Zest boost included</span>
                 </div>
             </div>
-            <div class="arcade-poster" aria-label="Lemon Dash game artwork">
+            <div class="arcade-poster" role="img" aria-label="A cheerful lemon hero dashes through a sunny grove">
                 <div class="poster-sun"></div>
                 <div class="poster-cloud poster-cloud-one"></div>
                 <div class="poster-cloud poster-cloud-two"></div>
                 <div class="poster-hill poster-hill-back"></div>
                 <div class="poster-hill poster-hill-front"></div>
-                <div class="poster-lemon poster-lemon-one"><span></span></div>
-                <div class="poster-lemon poster-lemon-two"><span></span></div>
+                <img class="poster-mascot poster-mascot-main" src="../assets/lemon-dash-mascot.svg" alt="">
+                <img class="poster-mascot poster-mascot-mini" src="../assets/lemon-dash-mascot.svg" alt="">
                 <div class="poster-star">✦</div>
                 <div class="poster-score"><small>YOUR NEXT HIGH SCORE</small><strong>?</strong><span>ONE MORE RUN</span></div>
                 <img class="poster-mark" src="../assets/lemon-arcade-mark.svg" alt="">
@@ -93,20 +93,26 @@
                         <div class="game-hud" aria-label="Game stats">
                             <div class="hud-stat"><span>Score</span><strong id="scoreValue">0000</strong></div>
                             <div class="hud-stat"><span>Time</span><strong id="timeValue">60<span>s</span></strong></div>
-                            <div class="hud-stat"><span>Streak</span><strong id="streakValue">×0</strong></div>
+                            <div class="hud-stat hud-streak"><span>Streak</span><strong id="streakValue">×0</strong><div class="streak-track" id="streakTrack" role="progressbar" aria-label="Streak progress to next bonus" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="streakProgress"></span></div></div>
                             <div class="hud-lives" id="livesValue" aria-label="3 lives remaining"><span aria-hidden="true">♥ ♥ ♥</span><small>lives</small></div>
                         </div>
+                        <div class="run-progress">
+                            <div class="run-progress-label"><strong id="zoneName">Sunny Grove</strong><span id="zoneNumber">ZONE 01 / 04</span></div>
+                            <div class="run-progress-track" id="runProgress" role="progressbar" aria-label="Daily run progress" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" aria-valuetext="Sunny Grove, 0 seconds elapsed">
+                                <span id="runProgressFill"></span><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i>
+                            </div>
+                        </div>
                         <div class="game-stage" id="gameStage">
-                            <canvas id="gameCanvas" width="960" height="540" tabindex="0" aria-label="Lemon Dash game area. Move left and right to catch lemons and avoid rotten fruit."></canvas>
+                            <canvas id="gameCanvas" width="960" height="540" tabindex="0" aria-label="Lemon Dash game area. Move left and right to catch lemons, mint leaves, and stars while avoiding rotten fruit. Press Shift to boost."></canvas>
                             <div class="game-overlay" id="gameOverlay">
                                 <div class="overlay-card">
-                                    <span class="overlay-emblem" aria-hidden="true">🍋</span>
+                                    <span class="overlay-emblem" aria-hidden="true"><img src="../assets/lemon-dash-mascot.svg" alt=""></span>
                                     <p class="eyebrow" id="overlayEyebrow">TODAY’S CHALLENGE</p>
                                     <h3 id="overlayTitle">Ready to get zesty?</h3>
-                                    <p id="overlayCopy">Catch bright lemons for points, grab golden stars for a shield, and steer clear of rotten fruit.</p>
+                                    <p id="overlayCopy">Catch lemons, scoop up mint leaves, and grab golden stars for a shield. Use your squeeze boost to zip out of trouble.</p>
                                     <button class="button button-primary overlay-button" id="overlayPrimary" type="button">Start today’s dash <span aria-hidden="true">→</span></button>
                                     <button class="button button-secondary overlay-share" id="shareButton" type="button" hidden>Challenge a friend <span aria-hidden="true">↗</span></button>
-                                    <small id="overlayHint">← → or A / D to move · Space to pause</small>
+                                    <small id="overlayHint">← → or A / D to move · Shift to boost · Space to pause</small>
                                 </div>
                             </div>
                         </div>
@@ -117,6 +123,7 @@
                                 <button class="move-button" type="button" data-move="right" aria-label="Move right">→</button>
                             </div>
                             <div class="game-utility-controls">
+                                <button class="utility-button boost-button" id="boostButton" type="button" aria-label="Zest boost, press Shift" disabled><span aria-hidden="true">↯</span><span id="boostLabel">Boost · Shift</span></button>
                                 <button class="utility-button" id="pauseButton" type="button" aria-label="Pause game" disabled><span aria-hidden="true">Ⅱ</span> Pause</button>
                                 <button class="utility-button" id="soundButton" type="button" aria-pressed="false"><span aria-hidden="true">♫</span> Sound off</button>
                             </div>
@@ -138,12 +145,13 @@
                             <div><p class="feature-kicker">PERSONAL BEST</p><strong id="allTimeBest">0000</strong><span>on this device</span></div>
                         </section>
                         <section class="sidebar-card how-card" id="how-to-play">
-                            <p class="feature-kicker">THREE THINGS TO KNOW</p>
-                            <h3>Keep it fresh.</h3>
+                            <p class="feature-kicker">HOW TO PLAY</p>
+                            <h3>Catch. Dodge. Dash.</h3>
                             <ol class="how-list">
                                 <li><span>01</span><p><strong>Move</strong> with ← →, A / D, touch buttons, or drag on the field.</p></li>
                                 <li><span>02</span><p><strong>Catch lemons</strong> for points and build a streak for bonus points.</p></li>
-                                <li><span>03</span><p><strong>Dodge rotten fruit.</strong> Golden stars give you a short shield.</p></li>
+                                <li><span>03</span><p><strong>Dodge rotten fruit.</strong> Stars shield you; mint leaves restore a heart.</p></li>
+                                <li><span>04</span><p><strong>Hit Boost</strong> or press Shift to zip across the grove.</p></li>
                             </ol>
                             <p class="personal-note" id="storageNote">Your scores are saved privately on this device.</p>
                         </section>
