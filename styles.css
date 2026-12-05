@@ -244,6 +244,13 @@ h1, h2, h3, p { margin-top: 0; }
     .nav-cta { justify-content: center; margin-top: 4px; }
     .section-shell { width: calc(100% - 38px); }
     .hero { min-height: 0; grid-template-columns: 1fr; gap: 20px; padding-top: 44px; padding-bottom: 37px; }
+    .minecraft-hero-art { min-height: 360px; }
+    .minecraft-hero-art > img { width: min(74%,300px); border-width: 6px; border-radius: 34px; }
+    .minecraft-sun { width: 280px; height: 280px; }
+    .lemon-pixel { width: 68px; height: 68px; border-radius: 20px; }
+    .grass-pixel { width: 52px; height: 52px; border-radius: 16px; }
+    .minecraft-creator-art { min-height: 220px; }
+    .minecraft-creator-art img { width: 150px; height: 150px; border-width: 9px; border-radius: 44px; }
     .hero-copy { padding: 0; }
     .hero h1 { font-size: clamp(3.25rem, 14vw, 5rem); }
     .hero-description { max-width: 520px; margin: 20px 0 23px; font-size: .98rem; }
@@ -347,6 +354,23 @@ h1, h2, h3, p { margin-top: 0; }
 .sync-steps li { display: grid; grid-template-columns: 34px 1fr; align-items: start; gap: 12px; color: #657261; line-height: 1.6; counter-increment: sync-step; }
 .sync-steps li::before { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid rgba(111,137,68,.2); border-radius: 11px; background: #f4f5ea; color: #70864b; font-family: var(--serif); font-size: .75rem; font-weight: 800; content: counter(sync-step, decimal-leading-zero); }
 .release-note { margin: 18px 0 0; color: #92998c; font-size: .78rem; line-height: 1.6; }
+.minecraft-card-logo { display: block; width: 44px; height: 44px; border: 1px solid rgba(126,149,72,.14); border-radius: 12px; background: white; object-fit: cover; }
+.minecraft-page { background: radial-gradient(circle at 82% 12%, rgba(243,213,78,.16), transparent 24%), var(--paper); }
+.minecraft-hero { grid-template-columns: minmax(340px,.88fr) minmax(0,1.12fr); }
+.minecraft-hero-art { position: relative; z-index: 1; min-height: 520px; }
+.minecraft-hero-art > img { position: absolute; z-index: 3; top: 50%; left: 50%; width: min(78%,420px); aspect-ratio: 1; transform: translate(-50%,-50%) rotate(-2deg); border: 8px solid rgba(255,255,251,.9); border-radius: 42px; box-shadow: 0 34px 70px rgba(56,73,43,.18),0 8px 20px rgba(56,73,43,.1); object-fit: cover; }
+.minecraft-sun { position: absolute; z-index: 1; top: 2%; right: -2%; width: 390px; height: 390px; border-radius: 50%; background: linear-gradient(145deg,rgba(247,225,100,.72),rgba(219,232,151,.55)); }
+.minecraft-pixel { position: absolute; z-index: 4; border: 5px solid rgba(255,255,251,.85); box-shadow: 0 12px 24px rgba(56,73,43,.12); transform: rotate(9deg); }
+.lemon-pixel { right: 4%; bottom: 13%; width: 92px; height: 92px; border-radius: 27px; background: #e5ce58; }
+.grass-pixel { bottom: 5%; left: 8%; width: 70px; height: 70px; border-radius: 22px; background: #83a368; transform: rotate(-7deg); }
+.minecraft-feature-card { background: linear-gradient(135deg,rgba(247,248,229,.94),rgba(224,233,196,.82)); }
+.minecraft-feature-logo { display: block; width: 64px; height: 64px; margin-bottom: 12px; border: 1px solid rgba(53,90,64,.1); border-radius: 18px; object-fit: cover; box-shadow: 0 8px 18px rgba(56,73,43,.08); }
+.minecraft-resource-card { background: linear-gradient(145deg,rgba(255,255,251,.82),rgba(239,244,221,.82)); }
+.minecraft-tools-card { background: linear-gradient(145deg,rgba(250,249,229,.86),rgba(231,238,210,.82)); }
+.minecraft-download-card { background: linear-gradient(105deg,rgba(255,255,251,.95),rgba(237,241,216,.92)); }
+.minecraft-creator-art { position: relative; display: grid; min-height: 260px; place-items: center; }
+.minecraft-creator-art img { width: 180px; height: 180px; border: 12px solid rgba(255,255,251,.9); border-radius: 54px; box-shadow: 0 28px 55px rgba(56,73,43,.16); object-fit: cover; transform: rotate(3deg); }
+.minecraft-creator-art span { position: absolute; right: 14%; top: 16%; color: #dac454; font-size: 2.4rem; }
 .project-showcase { position: relative; z-index: 1; min-height: 470px; margin: 15px 0 22px; }
 .showcase-creator, .showcase-coming { position: absolute; z-index: 6; display: flex; align-items: center; gap: 9px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.9); border-radius: 14px; background: rgba(255,255,251,.91); box-shadow: 0 12px 28px rgba(54,73,43,.12); backdrop-filter: blur(12px); }
 .showcase-creator { top: 0; left: 6%; transform: rotate(-4deg); }
