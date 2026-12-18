@@ -14,7 +14,7 @@ trap cleanup EXIT HUP INT TERM
 git clone --quiet --depth 1 --branch app \
     https://github.com/squaredlemon/Lemon-Station.git "$app_root"
 
-mkdir -p "$output_root/assets" "$output_root/downloads" "$output_root/Arcade" "$output_root/LemonSync" "$output_root/LemonStation" "$output_root/Minecraft" \
+mkdir -p "$output_root/assets" "$output_root/downloads" "$output_root/Arcade" "$output_root/LemonSync" "$output_root/LemonStation" "$output_root/Minecraft" "$output_root/people/tamer-zeidan" \
     "$output_root/test/assets" "$output_root/test/src/css" "$output_root/test/src/js"
 
 cp "$project_root/index.html" "$output_root/index.html"
@@ -34,6 +34,7 @@ cp "$project_root/Minecraft/index.html" "$output_root/Minecraft/index.html"
 cp "$project_root/Arcade/index.html" "$output_root/Arcade/index.html"
 cp "$project_root/Arcade/arcade.css" "$output_root/Arcade/arcade.css"
 cp "$project_root/Arcade/arcade.js" "$output_root/Arcade/arcade.js"
+cp "$project_root/people/tamer-zeidan/index.html" "$output_root/people/tamer-zeidan/index.html"
 
 cp "$app_root/index.html" "$output_root/test/index.html"
 cp "$app_root/assets/squaredlemon-profile.png" "$output_root/test/assets/squaredlemon-profile.png"
@@ -45,3 +46,4 @@ printf '  browser:  https://lemonstation.app/LemonStation/\n'
 printf '  minecraft: https://lemonstation.app/Minecraft/\n'
 printf '  arcade:    https://lemonstation.app/Arcade/\n'
 printf '  app:      https://lemonstation.app/test/\n'
+printf '  people:   https://lemonstation.app/people/tamer-zeidan/\n'
